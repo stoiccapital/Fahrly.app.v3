@@ -1,0 +1,207 @@
+/**
+ * Modal Component Styles
+ * Accessible modal dialog with backdrop
+ */
+
+/* ========================================
+   Modal Container
+   ======================================== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-med), visibility var(--transition-med);
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   Modal Backdrop
+   ======================================== */
+
+.modal__backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ========================================
+   Modal Container & Dialog
+   ======================================== */
+
+.modal__container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal--sm .modal__container {
+  max-width: 400px;
+}
+
+.modal--md .modal__container {
+  max-width: 600px;
+}
+
+.modal--lg .modal__container {
+  max-width: 800px;
+}
+
+.modal--xl .modal__container {
+  max-width: 1000px;
+}
+
+.modal__dialog {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform var(--transition-med);
+}
+
+.modal.is-open .modal__dialog {
+  transform: scale(1);
+}
+
+/* ========================================
+   Modal Header
+   ======================================== */
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-6);
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+
+.modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modal__close:hover {
+  color: var(--text);
+  background-color: var(--gray-100);
+}
+
+.modal__close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   Modal Body
+   ======================================== */
+
+.modal__body {
+  flex: 1;
+  padding: var(--sp-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ========================================
+   Modal Footer
+   ======================================== */
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-6);
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 767px) {
+  .modal {
+    padding: var(--sp-2);
+  }
+
+  .modal__container {
+    max-height: 95vh;
+  }
+
+  .modal__header,
+  .modal__body,
+  .modal__footer {
+    padding: var(--sp-4);
+  }
+
+  .modal__title {
+    font-size: var(--fs-lg);
+  }
+
+  .modal__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal__footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal__dialog {
+    transition-duration: 0.01ms;
+  }
+}
+

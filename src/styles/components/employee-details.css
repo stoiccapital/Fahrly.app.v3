@@ -1,0 +1,238 @@
+/**
+ * Employee Details View Styles
+ * Organized display of all employee information
+ */
+
+/* ========================================
+   Employee Details Container
+   ======================================== */
+
+.employee-details {
+  width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--sp-2);
+}
+
+/* ========================================
+   Header with Avatar
+   ======================================== */
+
+.employee-details__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  background: linear-gradient(135deg, var(--brand-50) 0%, var(--gray-50) 100%);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--sp-6);
+}
+
+.employee-details__avatar {
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-500);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.employee-details__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.employee-details__initials {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+}
+
+.employee-details__header-info {
+  flex: 1;
+}
+
+.employee-details__name {
+  margin: 0 0 var(--sp-1) 0;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--text);
+}
+
+.employee-details__title {
+  margin: 0 0 var(--sp-2) 0;
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+}
+
+.employee-details__status {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+/* ========================================
+   Detail Sections
+   ======================================== */
+
+.detail-section {
+  margin-bottom: var(--sp-6);
+  padding-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.detail-section__title {
+  margin: 0 0 var(--sp-4) 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ========================================
+   Detail Grid
+   ======================================== */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   Detail Items
+   ======================================== */
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.detail-item--full {
+  grid-column: 1 / -1;
+}
+
+.detail-item__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-item__value {
+  font-size: var(--fs-base);
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  word-break: break-word;
+}
+
+.detail-item__value a {
+  color: var(--brand-600);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.detail-item__value a:hover {
+  color: var(--brand-700);
+  text-decoration: underline;
+}
+
+/* Empty value */
+.detail__empty {
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ========================================
+   Status Badges (reuse from table)
+   ======================================== */
+
+.detail__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.detail__badge--active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.detail__badge--on-leave {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.detail__badge--terminated {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.detail__badge--pending {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 767px) {
+  .employee-details__header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .employee-details__avatar {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .employee-details__name {
+    font-size: var(--fs-xl);
+  }
+
+  .detail-grid {
+    gap: var(--sp-3);
+  }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  .employee-details {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .detail-section {
+    page-break-inside: avoid;
+  }
+}
+

@@ -1,0 +1,431 @@
+/**
+ * Data Table Component Styles (BEM)
+ * Responsive, accessible table with sorting and pagination
+ */
+
+/* ========================================
+   Table Container
+   ======================================== */
+
+.table {
+  width: 100%;
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.table__controls {
+  padding: var(--sp-4) var(--sp-6);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.table__container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+}
+
+.table__container:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* ========================================
+   Table Element
+   ======================================== */
+
+.table__element {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+/* ========================================
+   Table Head
+   ======================================== */
+
+.table__head {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background-color: var(--bg-secondary);
+  backdrop-filter: blur(var(--nav-blur));
+  -webkit-backdrop-filter: blur(var(--nav-blur));
+}
+
+.table__row--head {
+  border-bottom: 2px solid var(--border);
+}
+
+.table__cell--head {
+  padding: var(--sp-3) var(--sp-4);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  white-space: nowrap;
+  background-color: var(--bg-secondary);
+}
+
+/* ========================================
+   Sortable Headers
+   ======================================== */
+
+.table__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: 0;
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.table__sort:hover {
+  color: var(--brand-600);
+}
+
+.table__sort:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Sort indicator (pseudo-element) */
+.table__sort::after {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: var(--sp-2);
+  opacity: 0.3;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid currentColor;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.table__sort.is-sorted::after {
+  opacity: 1;
+}
+
+.table__sort.is-sorted.is-asc::after {
+  transform: rotate(0deg);
+}
+
+.table__sort.is-sorted.is-desc::after {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   Table Body
+   ======================================== */
+
+.table__body {
+  background-color: var(--surface);
+}
+
+.table__row {
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color var(--transition-fast);
+}
+
+/* Zebra striping */
+.table__row:nth-child(even) {
+  background-color: var(--gray-50);
+}
+
+.table__row:hover {
+  background-color: var(--brand-50);
+}
+
+/* Clickable rows */
+.table__row--clickable {
+  cursor: pointer;
+}
+
+.table__row--clickable:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.table__row--clickable:active {
+  background-color: var(--brand-100);
+}
+
+/* Empty state row */
+.table__row--empty {
+  background-color: var(--surface);
+}
+
+.table__row--empty:hover {
+  background-color: var(--surface);
+}
+
+.table__cell--empty {
+  padding: var(--sp-12) var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ========================================
+   Table Cells
+   ======================================== */
+
+.table__cell {
+  padding: var(--sp-4);
+  vertical-align: middle;
+  color: var(--text);
+}
+
+/* Avatar + name cell */
+.table__cell-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.table__avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-500);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  flex-shrink: 0;
+}
+
+.table__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.table__name {
+  font-weight: var(--fw-medium);
+  color: var(--text);
+}
+
+/* Status badge */
+.table__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.table__badge--active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.table__badge--leave {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.table__badge--terminated {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.table__badge--pending {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* Muted text */
+.table__muted {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   Pagination
+   ======================================== */
+
+.table__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+  flex-wrap: wrap;
+}
+
+.table__pagination-info {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.table__pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.table__pagination-pages {
+  font-size: var(--fs-sm);
+  color: var(--text);
+  font-weight: var(--fw-medium);
+}
+
+.table__pagination-btn {
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.table__pagination-btn:hover:not(:disabled) {
+  background-color: var(--brand-50);
+  border-color: var(--brand-300);
+  color: var(--brand-700);
+}
+
+.table__pagination-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.table__pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.table__pagination-size {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.table__pagination-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.table__pagination-select {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.table__pagination-select:hover {
+  border-color: var(--brand-300);
+}
+
+.table__pagination-select:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-color: var(--brand-500);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+/* Hide less critical columns on mobile */
+@media (max-width: 767px) {
+  .u-hide-sm {
+    display: none;
+  }
+
+  .table__pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table__pagination-controls {
+    justify-content: center;
+  }
+
+  .table__pagination-info,
+  .table__pagination-size {
+    justify-content: center;
+  }
+
+  .table__cell {
+    padding: var(--sp-3) var(--sp-2);
+  }
+}
+
+@media (max-width: 1023px) {
+  .u-hide-md {
+    display: none;
+  }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .table {
+    border-width: 2px;
+  }
+
+  .table__row {
+    border-bottom-width: 2px;
+  }
+
+  .table__badge {
+    outline: 1px solid currentColor;
+  }
+}
+
+/* Print styles */
+@media print {
+  .table__controls,
+  .table__pagination {
+    display: none;
+  }
+
+  .table__container {
+    overflow: visible;
+  }
+
+  .table__row {
+    break-inside: avoid;
+  }
+}
+

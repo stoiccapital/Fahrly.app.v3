@@ -1,0 +1,53 @@
+/**
+ * Toast Notification Styles
+ * Success/error messages
+ */
+
+.toast {
+  position: fixed;
+  bottom: var(--sp-8);
+  right: var(--sp-8);
+  z-index: var(--z-toast);
+  padding: var(--sp-4) var(--sp-6);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--surface);
+  background-color: var(--gray-800);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--transition-med), transform var(--transition-med);
+  max-width: 400px;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--success {
+  background-color: #16a34a;
+}
+
+.toast--error {
+  background-color: #dc2626;
+}
+
+.toast--info {
+  background-color: var(--brand-600);
+}
+
+.toast--warning {
+  background-color: #d97706;
+}
+
+@media (max-width: 767px) {
+  .toast {
+    bottom: var(--sp-4);
+    right: var(--sp-4);
+    left: var(--sp-4);
+    max-width: none;
+  }
+}
+

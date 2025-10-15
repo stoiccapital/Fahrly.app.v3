@@ -1,0 +1,53 @@
+<div class="page-employees">
+  <!-- Page Header -->
+  <header class="page-employees__header">
+    <div class="page-employees__title-row">
+      <h1 class="page-employees__title">Employees</h1>
+      <button type="button" class="btn btn--primary" id="add-employee-btn">
+        <span>Add Employee</span>
+        <span class="btn__icon">➕</span>
+      </button>
+    </div>
+    <p class="page-employees__description">Manage employee records and profiles</p>
+  </header>
+
+  <!-- Filters and Search -->
+  <div class="page-employees__controls">
+    <div class="control-group">
+      <label for="employee-search" class="visually-hidden">Search employees</label>
+      <input
+        type="search"
+        id="employee-search"
+        class="input input--search"
+        placeholder="Search name, phone, license…"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="control-group">
+      <label for="status-filter" class="control-label">Status</label>
+      <select id="status-filter" class="select">
+        <option value="All">All</option>
+        <option value="Active" selected>Active</option>
+        <option value="On Leave">On Leave</option>
+        <option value="Terminated">Terminated</option>
+        <option value="Pending">Pending</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="department-filter" class="control-label">Department</label>
+      <select id="department-filter" class="select">
+        <option value="All">All</option>
+        <option value="Dispatch">Dispatch</option>
+        <option value="HR">HR</option>
+        <option value="Fleet">Fleet</option>
+        <option value="Admin">Admin</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div id="employees-table"></div>
+</div>
+

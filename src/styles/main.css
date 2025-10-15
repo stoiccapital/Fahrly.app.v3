@@ -1,0 +1,79 @@
+/**
+ * Main stylesheet
+ * Imports all base and component styles in correct order
+ */
+
+/* ========================================
+   Base Styles
+   Order matters: reset → variables → typography → layout → utilities
+   ======================================== */
+
+@import './base/reset.css';
+@import './base/variables.css';
+@import './base/typography.css';
+@import './base/layout.css';
+@import './base/utilities.css';
+
+/* ========================================
+   Component Styles
+   Import component-specific styles
+   ======================================== */
+
+@import './components/nav.css';
+@import './components/hr.css';
+@import './components/table.css';
+@import './components/modal.css';
+@import './components/form.css';
+@import './components/toast.css';
+@import './components/employee-details.css';
+
+/* ========================================
+   Page Styles
+   Import page-specific styles
+   ======================================== */
+
+@import './pages/employees.css';
+
+/* ========================================
+   Global Styles
+   App-specific global overrides
+   ======================================== */
+
+#app {
+  /* Container for dynamically loaded components */
+  width: 100%;
+}
+
+#main-content {
+  /* Main content area for route views */
+  min-height: calc(100vh - var(--nav-height));
+  padding: var(--sp-6) var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  #main-content {
+    padding: var(--sp-8) var(--sp-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  #main-content {
+    padding: var(--sp-10) var(--sp-8);
+  }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  .nav,
+  .nav__toggle {
+    display: none;
+  }
+
+  body {
+    padding-top: 0;
+  }
+}
+

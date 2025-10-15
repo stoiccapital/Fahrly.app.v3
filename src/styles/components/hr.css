@@ -1,0 +1,132 @@
+/**
+ * HR Section Styles
+ * Cards for Time Sheet, Employees, and Salary Calculator
+ */
+
+/* ========================================
+   HR Grid Layout
+   ======================================== */
+
+.hr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+
+@media (min-width: 768px) {
+  .hr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hr-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ========================================
+   HR Card Component (BEM)
+   ======================================== */
+
+.hr-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.hr-card:hover {
+  border-color: var(--brand-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.hr-card:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   HR Card Elements
+   ======================================== */
+
+.hr-card__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.hr-card__icon {
+  font-size: var(--fs-4xl);
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.hr-card__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  line-height: var(--lh-tight);
+}
+
+.hr-card__description {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-normal);
+}
+
+.hr-card__action {
+  align-self: flex-start;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--brand-700);
+  background-color: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hr-card__action:hover {
+  color: var(--surface);
+  background-color: var(--brand-600);
+  border-color: var(--brand-600);
+}
+
+.hr-card__action:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.hr-card__action:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 767px) {
+  .hr-card {
+    flex-direction: column;
+  }
+  
+  .hr-card__icon {
+    align-self: flex-end;
+    font-size: var(--fs-3xl);
+  }
+}
+

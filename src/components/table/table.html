@@ -1,0 +1,57 @@
+<section class="table">
+  <!-- Search and Filters (will be injected by page) -->
+  <div class="table__controls" id="table-controls"></div>
+
+  <!-- Table Container -->
+  <div class="table__container" role="region" aria-label="Data table" tabindex="0">
+    <table class="table__element">
+      <caption class="visually-hidden"></caption>
+      <thead class="table__head">
+        <!-- Headers will be dynamically rendered -->
+      </thead>
+      <tbody class="table__body">
+        <!-- Rows will be dynamically rendered -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <footer class="table__pagination">
+    <div class="table__pagination-info">
+      <span class="table__pagination-text"></span>
+    </div>
+    
+    <div class="table__pagination-controls">
+      <button 
+        class="table__pagination-btn table__pagination-btn--prev" 
+        type="button"
+        aria-label="Previous page"
+      >
+        Previous
+      </button>
+      
+      <span class="table__pagination-pages"></span>
+      
+      <button 
+        class="table__pagination-btn table__pagination-btn--next" 
+        type="button"
+        aria-label="Next page"
+      >
+        Next
+      </button>
+    </div>
+    
+    <div class="table__pagination-size">
+      <label for="page-size-select" class="table__pagination-label">
+        Rows per page:
+      </label>
+      <select id="page-size-select" class="table__pagination-select">
+        <option value="10">10</option>
+        <option value="25" selected>25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+    </div>
+  </footer>
+</section>
+
